@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Doom Finder">
-<title>Doom Finder – Female-fronted doom, full-lengths 2025–2026</title>
+<title>Doom Finder – Female-fronted doom, full-lengths 2024–2026</title>
 <style>
   :root{--bg:#0d0d0d;--panel:#1a1a1a;--line:#333;--text:#ccc;--dim:#888;--accent:#a01010;--link:#c9a35b;--ok:#4c9a4c;--chk:#c98a2b}
   *{box-sizing:border-box}
@@ -21,7 +21,15 @@
   main{max-width:1000px;margin:20px auto;padding:0 16px}
   .box{background:var(--panel);border:1px solid var(--line);margin-bottom:20px}
   .box h2{margin:0;padding:6px 12px;background:#000;border-bottom:1px solid var(--line);font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--link)}
-  .tools{display:flex;gap:10px;flex-wrap:wrap;padding:12px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px}
+  .tools input,.tools select,.tools .chip,.tools .field{height:36px;box-sizing:border-box;border-radius:999px;background:#1d1a20;border:1px solid #322c38;font-size:13px;transition:border-color .15s}
+  .tools input:hover,.tools select:hover,.tools .field:hover{border-color:#5a4f63}
+  .tools input:focus,.tools select:focus,.tools .field:focus-within{outline:none;border-color:var(--link)}
+  .tools #q{padding:0 16px;min-width:240px}
+  .tools select{padding:0 14px;cursor:pointer}
+  .tools .chip{padding:0;width:36px;justify-content:center}
+  .tools .field{display:inline-flex;align-items:center;gap:8px;padding:0 6px 0 14px;color:var(--dim)}
+  .tools .field input{height:26px;width:3em;min-width:0;flex:none;border:0;border-radius:999px;background:#0d0d0d;padding:0 6px;text-align:center;color:var(--text)}
   input,select{background:#0d0d0d;color:var(--text);border:1px solid var(--line);padding:6px 8px;font:inherit}
   input{flex:1;min-width:200px}
   table{width:100%;border-collapse:collapse}
@@ -37,20 +45,20 @@
   .ok{color:var(--ok);border-color:var(--ok)}
   .chk{color:var(--chk);border-color:var(--chk)}
   .chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 12px 0}
-  .chip{background:#0d0d0d;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer}
-  .chip:hover{border-color:var(--link)}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#1d1a20;color:#c9c0d0;border:1px solid #322c38;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s}
+  .chip:hover{color:#ece6f0;border-color:#5a4f63}
+  .chip:focus-visible{outline:2px solid #ece6f0;outline-offset:2px}
   .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  .chip small{opacity:.7;margin-left:4px}
-  .flag{vertical-align:-2px;margin-right:2px;border:1px solid #333}
-  .chip.g{border-color:var(--c);color:var(--c)}
-  .chip.g:hover{background:color-mix(in srgb,var(--c) 18%,#0d0d0d)}
-  .chip.g.on{background:var(--c);color:#111;border-color:var(--c)}
-  .chip.g.on small{opacity:.8}
+  .chip small{opacity:.6;font-size:.85em;font-variant-numeric:tabular-nums}
+  .chip.g{padding:5px 14px 5px 11px;border-color:var(--c)}
+  .chip.g:hover{border-color:var(--c);filter:brightness(1.2)}
+  .chip.g::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+  .chip.g.on{background:color-mix(in srgb,var(--c) 40%,#121014);border-color:var(--c);color:#fff}
   .links{white-space:nowrap}
   .links a{display:inline-block;margin-right:6px}
   .links .fb{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;background:#a01010;color:#fff;font-size:10px;font-weight:700;border-radius:3px;vertical-align:middle}
   .links img{vertical-align:middle;border-radius:3px;background:#fff;padding:1px}
-  .chip.mini{padding:1px 8px;font-size:11px;margin:0 2px 2px 0}
+  .chip.mini{padding:1px 9px 1px 7px;gap:6px;font-size:11px;margin:0 2px 2px 0}.chip.mini::before{width:7px!important;height:7px!important}
   button.link{background:none;border:0;color:var(--link);font:inherit;font-size:12px;padding:0;cursor:pointer}
   button.link:hover{text-decoration:underline}
   #countryFilter{display:flex;align-items:center;gap:6px}
@@ -63,7 +71,7 @@
 <body>
 <header>
   <h1>Doom Finder</h1>
-  <p>Female-fronted gothic, death, atmospheric, funeral, melodic &amp; symphonic doom · full-lengths · 2025–2026</p>
+  <p>Female-fronted gothic, death, atmospheric, funeral, melodic &amp; symphonic doom · full-lengths · 2024, 2025 &amp; 2026</p>
 </header>
 <nav>Home &raquo; Doom &raquo; Female vocals &raquo; 2026 full-lengths</nav>
 
@@ -71,34 +79,33 @@
   <div class="box">
     <h2>Filter</h2>
     <div class="chips" id="chips" aria-label="Doom subgenres"></div>
+    <div class="chips" id="vchips" aria-label="Vocals" style="padding-top:8px"></div>
     <div class="tools">
       <input id="q" type="search" placeholder="Search band, album, style, country…">
-      <button id="clear" class="chip" type="button">Clear selection</button>
+      <button id="clear" class="chip" type="button" title="Clear selection" aria-label="Clear selection">✕</button>
       <span id="countryFilter" class="small" hidden></span>
-      <select id="year">
-        <option value="">All years</option>
-        <option value="2026">2026</option>
-        <option value="2025">2025</option>
-      </select>
+      <select id="year"></select>
+      <label class="field" title="Show only bands active for fewer than this many years">Active <input id="maxYears" type="number" min="1" max="99" placeholder="&lt;"></label>
       </div>
   </div>
 
   <div class="box">
     <h2>Results <span id="count" class="small"></span></h2>
     <table>
-      <thead><tr><th data-sort="band">Band</th><th data-sort="country">Country</th><th data-sort="album">Album</th><th data-sort="style">Style</th><th data-sort="vocal">Vocalist</th><th data-sort="year">Year</th><th data-sort="formed">Formed</th><th>Links</th></tr></thead>
+      <thead><tr><th data-sort="band">Band</th><th data-sort="country">Country</th><th data-sort="album">Album</th><th data-sort="style">Style</th><th data-sort="vocal">Vocalist</th><th data-sort="year">Year</th><th>Links</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <div class="note">
-      Built by reading the lineup of each of 360 doom bands with a 2025–2026 full-length; female vocalists were picked from the lineup by name, so they can be wrong, and singers with ambiguous names, or unlisted ones, were missed.
+      Built by reading the lineup of each doom band with a 2024–2026 full-length (stoner, black, progressive, psychedelic, sludge and drone excluded); female vocalists were picked from the lineup by name, so they can be wrong, and singers with ambiguous names, or unlisted ones, were missed.
     </div>
   </div>
 </main>
-<footer>Band, album, genre and date data from Encyclopaedia Metallum (metal-archives.com), 2025–2026 full-lengths. Vocalist gender is not recorded there.</footer>
+<footer>Band, album, genre and date data from Encyclopaedia Metallum (metal-archives.com), 2024–2026 full-lengths. Vocalist gender is not recorded there.</footer>
 
 <script>
 const SUBGENRES = ["Gothic Doom", "Death Doom", "Atmospheric Doom", "Funeral Doom", "Melodic Doom", "Symphonic Doom"];
-const GENRE_COLOR = {"Gothic Doom":"#b36bd6","Death Doom":"#d65a4a","Atmospheric Doom":"#4fb3c9","Funeral Doom":"#8b94a8","Melodic Doom":"#e3a13b","Symphonic Doom":"#e06fa6","Black Doom":"#9aa0a6","Progressive Doom":"#4f8fe0","Psychedelic Doom":"#d6cf3a","Stoner Doom":"#6dbb55"};
+const GENRE_COLOR = {"Gothic Doom":"#b36bd6","Death Doom":"#d65a4a","Atmospheric Doom":"#4fb3c9","Funeral Doom":"#8b94a8","Melodic Doom":"#e3a13b","Symphonic Doom":"#e06fa6","Black Doom":"#9aa0a6","Progressive Doom":"#4f8fe0","Psychedelic Doom":"#d6cf3a","Stoner Doom":"#6dbb55","Sludge Doom":"#a0794a","Drone Doom":"#7a7fd0","Doom Metal":"#b0b0b0"};
+const short = t => t==="Doom Metal" ? "Traditional" : t.replace(/ Doom$/,"");
 const gc = t => `style="--c:${GENRE_COLOR[t]||"#888"}"`;
 const albums = [
   {"band": "Pretty Face", "tags": ["Death Doom"], "album": "Pretty Face", "style": "Death Doom", "vocal": "Samantha Krnac", "country": "CA", "date": "2026", "url": "https://www.metal-archives.com/bands/Pretty_Face/3540529233", "formed": "2023", "status": "On hold", "yearsActive": "2023-2026", "themes": "", "location": "Brampton, Ontario", "label": "", "albumCount": 1, "isDebut": true},
@@ -225,19 +232,91 @@ const albums = [
   {"band": "Hypnotic Pattern", "tags": ["Psychedelic Doom", "Stoner Doom"], "album": "Parallax", "style": "Psychedelic Doom, Stoner Doom", "vocal": "Simone Bushard", "country": "US", "date": "2025", "url": "https://www.metal-archives.com/bands/Hypnotic_Pattern/3540575861", "formed": "N/A", "status": "Active", "yearsActive": "N/A", "themes": "", "location": "Oakland, California", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
   {"band": "Green Eyes of Darkness", "tags": ["Symphonic Doom", "Progressive Doom"], "album": "Fire Waves", "style": "Symphonic Doom, Progressive Doom", "vocal": "Georgiana Bogdana Stoian (+ Dragoș Grigorescu)", "country": "RO", "date": "2025", "url": "https://www.metal-archives.com/bands/Green_Eyes_of_Darkness/3540574554", "formed": "2021", "status": "Active", "yearsActive": "2021-present", "themes": "", "location": "Bucharest", "label": "Loud Rage Music", "albumCount": 1, "isDebut": true},
   {"band": "St. Unholyness", "tags": ["Stoner Doom"], "album": "Through High Holy Haze", "style": "Stoner Doom", "vocal": "Christina Earlymorn", "country": "DE", "date": "2025", "url": "https://www.metal-archives.com/bands/St._Unholyness/3540570357", "formed": "2017", "status": "Active", "yearsActive": "2017-present", "themes": "", "location": "Pfarrkirchen, Bavaria", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "Horrorgraphy", "tags": ["Gothic Doom", "Symphonic Doom"], "album": "A Knight's Tale", "style": "Gothic Doom, Symphonic Doom", "vocal": "Katerina Sougklakoy, Sevi Spanou", "country": "GR", "date": "2024", "url": "https://www.metal-archives.com/bands/Horrorgraphy/3540439686", "formed": "2017", "status": "Active", "yearsActive": "2017-present", "themes": "N/A", "location": "Athens, Attica", "label": "WormHoleDeath", "albumCount": 3, "isDebut": false},
+  {"band": "Byron", "tags": ["Doom Metal"], "album": "Chapter II: The Lotus Covenant", "style": "Doom Metal", "vocal": "Johanna Eteläkari", "country": "FI", "date": "2024", "url": "https://www.metal-archives.com/bands/Byron/3540483170", "formed": "2019", "status": "Unknown", "yearsActive": "2019-?", "themes": "Occult, Loss, Horror", "location": "Pirkkala, Pirkanmaa (early); Joensuu, Pohjois-Karjala (later)", "label": "The Goatmancer Records", "albumCount": 2, "isDebut": false},
+  {"band": "Lucifer", "tags": ["Doom Metal"], "album": "Lucifer V", "style": "Doom Metal", "vocal": "Johanna Platow", "country": "XX", "date": "2024", "url": "https://www.metal-archives.com/bands/Lucifer/3540391390", "formed": "2014", "status": "Active", "yearsActive": "2014-present", "themes": "Occultism, Magic, Death, Love", "location": "Berlin, Germany / London, England, United Kingdom (early); Stockholm, Sweden (later)", "label": "Nuclear Blast Records", "albumCount": 5, "isDebut": false},
+  {"band": "Madder Mortem", "tags": ["Atmospheric Doom"], "album": "Old Eyes, New Heart", "style": "Atmospheric Doom", "vocal": "Agnete M. Kirkevaag", "country": "NO", "date": "2024", "url": "https://www.metal-archives.com/bands/Madder_Mortem/2563", "formed": "1997", "status": "Active", "yearsActive": "1993-1997 (as Mystery Tribe), 1997-present", "themes": "Insanity, Depression (early); Personal subjects, Emotions, Introspection (later)", "location": "Oslo", "label": "Dark Essence Records", "albumCount": 8, "isDebut": false},
+  {"band": "Silent Stream of Godless Elegy", "tags": ["Death Doom"], "album": "Jiná", "style": "Death Doom", "vocal": "Hana Hajdová", "country": "CZ", "date": "2024", "url": "https://www.metal-archives.com/bands/Silent_Stream_of_Godless_Elegy/1298", "formed": "1995", "status": "Active", "yearsActive": "1995-present", "themes": "Folklore, Sorrow, Romance, Nature", "location": "Hranice, Olomouc Region", "label": "Redblack Productions", "albumCount": 7, "isDebut": false},
+  {"band": "Soulmass", "tags": ["Death Doom"], "album": "Principality of Mechanical Violence", "style": "Death Doom", "vocal": "Mercedes Victoria", "country": "US", "date": "2024", "url": "https://www.metal-archives.com/bands/Soulmass/3540378587", "formed": "2014", "status": "Active", "yearsActive": "2013-2014 (as Kingdoms of Flesh), 2014-present", "themes": "Video games, Horror, Science fiction", "location": "Florida", "label": "Unsigned/independent", "albumCount": 4, "isDebut": false},
+  {"band": "My Darkest Time", "tags": ["Gothic Doom", "Death Doom"], "album": "Fragile", "style": "Gothic Doom, Death Doom", "vocal": "Marina Atanasova", "country": "MK", "date": "2024", "url": "https://www.metal-archives.com/bands/My_Darkest_Time/3540280179", "formed": "2005", "status": "Active", "yearsActive": "2005-present", "themes": "Christianity, Spiritual healing", "location": "Skopje", "label": "Lament Records", "albumCount": 6, "isDebut": false},
+  {"band": "Stygian Crown", "tags": ["Doom Metal"], "album": "Funeral for a King", "style": "Doom Metal", "vocal": "Melissa Pinion", "country": "US", "date": "2024", "url": "https://www.metal-archives.com/bands/Stygian_Crown/3540443494", "formed": "2018", "status": "Active", "yearsActive": "2018-present", "themes": "History, Ancient mythology", "location": "Los Angeles, California", "label": "Cruz del Sur Music", "albumCount": 2, "isDebut": false},
+  {"band": "Neuropolis", "tags": ["Death Doom"], "album": "Всё ничего (All Nothing)", "style": "Death Doom", "vocal": "Alisa Polyarnaya", "country": "RU", "date": "2024", "url": "https://www.metal-archives.com/bands/Neuropolis/3540453710", "formed": "2015", "status": "Active", "yearsActive": "2015-present", "themes": "N/A", "location": "Saint Petersburg", "label": "SoundAge Productions", "albumCount": 2, "isDebut": false},
+  {"band": "Во Скорбях", "tags": ["Death Doom"], "album": "Неумолимое", "style": "Death Doom", "vocal": "Natalia Terekhina, Rada, Zhdana, Elena Kolesnikova, Inna Michurina", "country": "RU", "date": "2024", "url": "https://www.metal-archives.com/bands/%D0%92%D0%BE_%D0%A1%D0%BA%D0%BE%D1%80%D0%B1%D1%8F%D1%85/86904", "formed": "2005", "status": "Active", "yearsActive": "2005-2011, 2021-present", "themes": "Death, Funeral, Sorrow, Russian traditional belief", "location": "Rybinsk, Yaroslavl Oblast", "label": "More Hate Productions", "albumCount": 2, "isDebut": false},
+  {"band": "Livgone", "tags": ["Doom Metal"], "album": "Almost There", "style": "Doom Metal", "vocal": "Élise Aranguren", "country": "XX", "date": "2024", "url": "https://www.metal-archives.com/bands/Livgone/3540548338", "formed": "N/A", "status": "Active", "yearsActive": "N/A", "themes": "N/A", "location": "France / Poland / Sweden", "label": "Svart Records", "albumCount": 1, "isDebut": true},
+  {"band": "Æquorea", "tags": ["Doom Metal"], "album": "Departure", "style": "Doom Metal", "vocal": "Falon Stoval", "country": "US", "date": "2024", "url": "https://www.metal-archives.com/bands/%C3%86quorea/3540483692", "formed": "2009", "status": "Active", "yearsActive": "2009-present", "themes": "N/A", "location": "Nevada City, California", "label": "Unsigned/independent", "albumCount": 3, "isDebut": false},
+  {"band": "Drungi", "tags": ["Doom Metal"], "album": "Hamfarir hugans", "style": "Doom Metal", "vocal": "Marín Ósk Hafnadóttir, Sandra María Bergþórsdóttir", "country": "IS", "date": "2024", "url": "https://www.metal-archives.com/bands/Drungi/3540535569", "formed": "2018", "status": "Active", "yearsActive": "2018-present", "themes": "N/A", "location": "Reykjavík", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "Castle Rat", "tags": ["Doom Metal"], "album": "Into the Realm", "style": "Doom Metal", "vocal": "The Rat Queen", "country": "US", "date": "2024", "url": "https://www.metal-archives.com/bands/Castle_Rat/3540522813", "formed": "2019", "status": "Active", "yearsActive": "2019-present", "themes": "Fantasy, Medieval", "location": "Brooklyn, New York City, New York", "label": "King Volume Records", "albumCount": 2, "isDebut": false},
+  {"band": "Near Death Experience", "tags": ["Gothic Doom"], "album": "Brief Is the Light", "style": "Gothic Doom", "vocal": "Anne Soazig Couëdel", "country": "FR", "date": "2024", "url": "https://www.metal-archives.com/bands/Near_Death_Experience/3540486611", "formed": "2022", "status": "Active", "yearsActive": "2022-present", "themes": "Instrumental (early)", "location": "Nantes, Pays de la Loire", "label": "M & O Music", "albumCount": 1, "isDebut": true},
+  {"band": "Eternal Fall", "tags": ["Death Doom"], "album": "Agonia", "style": "Death Doom", "vocal": "Hellen Lamia", "country": "BR", "date": "2024", "url": "https://www.metal-archives.com/bands/Eternal_Fall/23853", "formed": "1995", "status": "Active", "yearsActive": "1995-2016, 2018-present", "themes": "Love, Hate, Jealousy, Betrayal", "location": "Belo Horizonte, Minas Gerais", "label": "Unsigned/independent", "albumCount": 3, "isDebut": false},
+  {"band": "Cyclocosmia", "tags": ["Symphonic Doom"], "album": "...and We Will Move the Stars", "style": "Symphonic Doom", "vocal": "Katrin Brunier", "country": "GB", "date": "2024", "url": "https://www.metal-archives.com/bands/Cyclocosmia/3540409064", "formed": "2011", "status": "Active", "yearsActive": "2011-present", "themes": "Mental illness, Grief, Homesickness, Abuse of power", "location": "London, England", "label": "Teratogen", "albumCount": 2, "isDebut": false},
+  {"band": "Göden", "tags": ["Death Doom"], "album": "Vale of the Fallen", "style": "Death Doom", "vocal": "Nxyta (Goddess of Night)", "country": "US", "date": "2024", "url": "https://www.metal-archives.com/bands/G%C3%B6den/3540466509", "formed": "2019", "status": "Active", "yearsActive": "2019-present", "themes": "N/A", "location": "New York, New York", "label": "Svart Records", "albumCount": 2, "isDebut": false},
+  {"band": "Sorrowsight", "tags": ["Gothic Doom"], "album": "Essence of Existence", "style": "Gothic Doom", "vocal": "Maria Dyachenko", "country": "UA", "date": "2024", "url": "https://www.metal-archives.com/bands/Sorrowsight/3540500568", "formed": "2019", "status": "Active", "yearsActive": "2019-present", "themes": "N/A", "location": "Odesa, Odesa Oblast", "label": "Unsigned/independent", "albumCount": 2, "isDebut": false},
+  {"band": "Akoasma", "tags": ["Death Doom"], "album": "Ghostpath", "style": "Death Doom", "vocal": "Freyja", "country": "DE", "date": "2024", "url": "https://www.metal-archives.com/bands/Akoasma/3540450125", "formed": "2015", "status": "Active", "yearsActive": "2015-present", "themes": "Depression, fate, Poetry, Melancholy", "location": "Dresden, Saxony", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "Rain Delay", "tags": ["Gothic Doom", "Death Doom", "Melodic Doom"], "album": "Mediterranean", "style": "Gothic Doom, Death Doom, Melodic Doom", "vocal": "Gordana Georgijević, Anđela Vemić", "country": "RS", "date": "2024", "url": "https://www.metal-archives.com/bands/Rain_Delay/41953", "formed": "2003", "status": "Active", "yearsActive": "2003-present", "themes": "Melancholy, Emotions, Despair, Loneliness", "location": "Belgrade", "label": "WebMetropolis", "albumCount": 7, "isDebut": false},
+  {"band": "Golgotha", "tags": ["Death Doom", "Melodic Doom"], "album": "Spreading the Wings of Hope", "style": "Death Doom, Melodic Doom", "vocal": "María J. Lladó", "country": "ES", "date": "2024", "url": "https://www.metal-archives.com/bands/Golgotha/2402", "formed": "1992", "status": "Active", "yearsActive": "1992-1998, 2005, 2014-present", "themes": "Philosophy, Melancholy, Feelings", "location": "Palma, Balearic Islands", "label": "Unsigned/independent", "albumCount": 7, "isDebut": false},
+  {"band": "Lamentia", "tags": ["Death Doom", "Atmospheric Doom"], "album": "Fauna", "style": "Death Doom, Atmospheric Doom", "vocal": "Alora Bailey", "country": "AU", "date": "2024", "url": "https://www.metal-archives.com/bands/Lamentia/3540484079", "formed": "2021", "status": "Active", "yearsActive": "2021-present", "themes": "Despair, Defeatism, Environmentalism, Romanticism, Nature", "location": "Perth, Western Australia", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "Fohatt", "tags": ["Doom Metal"], "album": "Reflections of Emptiness", "style": "Doom Metal", "vocal": "Ana Paula Paz", "country": "BR", "date": "2024", "url": "https://www.metal-archives.com/bands/Fohatt/3540525757", "formed": "2021", "status": "Active", "yearsActive": "2021-present", "themes": "Occultism, Ancient civilizations, Nature, Deep feelings, Cosmic forces", "location": "Curitiba, Paraná", "label": "Unsigned/independent", "albumCount": 2, "isDebut": false},
+  {"band": "A Day in Venice", "tags": ["Gothic Doom"], "album": "A Man Without a Name", "style": "Gothic Doom", "vocal": "Martina Feri", "country": "IT", "date": "2024", "url": "https://www.metal-archives.com/bands/A_Day_in_Venice/3540385977", "formed": "2013", "status": "Active", "yearsActive": "2002-2004 (as Narcotic Luxuria), 2013-present", "themes": "Romance, Darkness", "location": "Trieste, Friuli-Venezia Giulia", "label": "Unsigned/independent", "albumCount": 4, "isDebut": false},
+  {"band": "Train to Elsewhere", "tags": ["Atmospheric Doom"], "album": "Way to Secret Meadow", "style": "Atmospheric Doom", "vocal": "Anna Utopian", "country": "RU", "date": "2024", "url": "https://www.metal-archives.com/bands/Train_to_Elsewhere/3540475919", "formed": "2018", "status": "Active", "yearsActive": "2018-present", "themes": "N/A", "location": "Moscow", "label": "Kryrart Records", "albumCount": 3, "isDebut": false},
+  {"band": "Thalarion", "tags": ["Gothic Doom", "Death Doom", "Melodic Doom"], "album": "Cryopreservation", "style": "Gothic Doom, Death Doom, Melodic Doom", "vocal": "Petronela Hederová", "country": "SK", "date": "2024", "url": "https://www.metal-archives.com/bands/Thalarion/3332", "formed": "1996", "status": "Split-up", "yearsActive": "1990-1994 (as Bastard), 1994-1996 (as Fatal Infection), 1996-2006, 2021-2025", "themes": "Death, Sorrow, Love, Depression", "location": "Topoľčany, Nitra", "label": "Uprising! Records", "albumCount": 7, "isDebut": false},
+  {"band": "Run After To", "tags": ["Doom Metal"], "album": "Run After To", "style": "Doom Metal", "vocal": "Nikki White", "country": "IT", "date": "2024", "url": "https://www.metal-archives.com/bands/Run_After_To/33486", "formed": "1983", "status": "Split-up", "yearsActive": "1983-1988", "themes": "Surrealism, Religion, Society, Feelings", "location": "Pesaro, Marche", "label": "Minotauro Records", "albumCount": 1, "isDebut": true},
+  {"band": "Castle", "tags": ["Doom Metal"], "album": "Evil Remains", "style": "Doom Metal", "vocal": "Elizabeth Blackwell", "country": "US", "date": "2024", "url": "https://www.metal-archives.com/bands/Castle/3540328238", "formed": "2009", "status": "Active", "yearsActive": "2009-present", "themes": "Occultism", "location": "San Francisco, California / Toronto, Ontario, Canada", "label": "Hammerheart Records", "albumCount": 7, "isDebut": false},
+  {"band": "Coltaine", "tags": ["Doom Metal"], "album": "Forgotten Ways", "style": "Doom Metal", "vocal": "Julia Frasch", "country": "DE", "date": "2024", "url": "https://www.metal-archives.com/bands/Coltaine/3540530538", "formed": "2022", "status": "Active", "yearsActive": "2014-2016 (as Witchfucker), 2017-2022 (as Witchfucker), 2022-present", "themes": "Life, Nature, Death", "location": "Karlsruhe, Baden-Württemberg (early); Karlsruhe, Baden-Württemberg / Hamburg (later)", "label": "Lay Bare Recordings", "albumCount": 6, "isDebut": false},
+  {"band": "Öxxö Xööx", "tags": ["Gothic Doom"], "album": "+", "style": "Gothic Doom", "vocal": "Rïcïnn", "country": "FR", "date": "2024", "url": "https://www.metal-archives.com/bands/%C3%96xx%C3%B6_X%C3%B6%C3%B6x/3540335232", "formed": "2006", "status": "Active", "yearsActive": "2006-present", "themes": "Love, Spirituality, Liberation of the soul", "location": "Dieppe, Normandy", "label": "Lïnï Music", "albumCount": 4, "isDebut": false},
+  {"band": "Six Degrees of Separation", "tags": ["Doom Metal"], "album": "Never After", "style": "Doom Metal", "vocal": "Magdaléna Malaníková", "country": "CZ", "date": "2024", "url": "https://www.metal-archives.com/bands/Six_Degrees_of_Separation/11886", "formed": "1996", "status": "Active", "yearsActive": "1996-present", "themes": "Dreams, Depression, Technology", "location": "Velký Orechov, Zlín Region", "label": "MetalGate", "albumCount": 8, "isDebut": false},
+  {"band": "Gallileous", "tags": ["Funeral Doom"], "album": "Dancing Ash", "style": "Funeral Doom", "vocal": "Anna Pawlus", "country": "PL", "date": "2024", "url": "https://www.metal-archives.com/bands/Gallileous/32646", "formed": "1990", "status": "Active", "yearsActive": "1990-1991 (as Meat), 1991-1995, 2006-present", "themes": "Destiny, Humanism, Mysticism, Anti-Christianity", "location": "Wodzisław Śląski, Silesia", "label": "Prog Metal Rock Promotion", "albumCount": 7, "isDebut": false},
+  {"band": "Avernus", "tags": ["Gothic Doom", "Death Doom"], "album": "Grievances", "style": "Gothic Doom, Death Doom", "vocal": "Jodie Grant", "country": "US", "date": "2024", "url": "https://www.metal-archives.com/bands/Avernus/649", "formed": "1992", "status": "Active", "yearsActive": "1992-2009, 2012-present", "themes": "Despair, Suicide, Loss, Mourning, Death", "location": "Chicago, Illinois", "label": "M-Theory Audio", "albumCount": 2, "isDebut": false},
+  {"band": "Insaniae", "tags": ["Death Doom"], "album": "Santos Animais", "style": "Death Doom", "vocal": "Isabel Cristina", "country": "PT", "date": "2024", "url": "https://www.metal-archives.com/bands/Insaniae/61812", "formed": "2003", "status": "Active", "yearsActive": "2003-present", "themes": "Darkness, Evil, Fear", "location": "Queluz, Lisbon", "label": "Arx Productions", "albumCount": 3, "isDebut": false},
+  {"band": "Infirmum", "tags": ["Gothic Doom", "Death Doom"], "album": "From the Depths I Cried", "style": "Gothic Doom, Death Doom", "vocal": "Sabine Blodwin", "country": "FI", "date": "2024", "url": "https://www.metal-archives.com/bands/Infirmum/3540463982", "formed": "2019", "status": "Active", "yearsActive": "2018-2019 (as Kuolonkoura), 2019-present", "themes": "N/A", "location": "Jyväskylä, Keski-Suomi", "label": "Inverse Records", "albumCount": 2, "isDebut": false},
+  {"band": "Embrace My Ruin", "tags": ["Gothic Doom", "Death Doom"], "album": "Kamaratòn", "style": "Gothic Doom, Death Doom", "vocal": "Tina Gagliotta", "country": "IT", "date": "2024", "url": "https://www.metal-archives.com/bands/Embrace_My_Ruin/88795", "formed": "2005", "status": "Active", "yearsActive": "2005-present", "themes": "Sorrow, Solitude, Emotions", "location": "Naples, Campania", "label": "Endless Winter", "albumCount": 1, "isDebut": true},
+  {"band": "Funeral", "tags": ["Death Doom", "Funeral Doom"], "album": "Gospel of Bones", "style": "Death Doom, Funeral Doom", "vocal": "Sareeta", "country": "NO", "date": "2024", "url": "https://www.metal-archives.com/bands/Funeral/3438", "formed": "1991", "status": "Active", "yearsActive": "1991-2003, 2004-present", "themes": "Loneliness, Sadness, Doom, Yearning", "location": "Drammen, Buskerud", "label": "Season of Mist", "albumCount": 7, "isDebut": false},
+  {"band": "Isaurian", "tags": ["Gothic Doom"], "album": "The Pulsing Rush", "style": "Gothic Doom", "vocal": "Hoanna Aragão", "country": "BR", "date": "2024", "url": "https://www.metal-archives.com/bands/Isaurian/3540428525", "formed": "2017", "status": "Active", "yearsActive": "2017-present", "themes": "N/A", "location": "Distrito Federal", "label": "Unsigned/independent", "albumCount": 2, "isDebut": false},
+  {"band": "Mental Torment", "tags": ["Death Doom", "Funeral Doom"], "album": "Dead Shot Revival", "style": "Death Doom, Funeral Doom", "vocal": "Maria Vynohradska", "country": "UA", "date": "2024", "url": "https://www.metal-archives.com/bands/Mental_Torment/3540358661", "formed": "2009", "status": "Active", "yearsActive": "2009-2015, 2019-present", "themes": "Tragedies, Sorrow, Doom, Solitude", "location": "Kyiv", "label": "Metallurg Music", "albumCount": 3, "isDebut": false},
+  {"band": "Mater Tenebrarum", "tags": ["Gothic Doom", "Atmospheric Doom"], "album": "Drag Me into the Unknown", "style": "Gothic Doom, Atmospheric Doom", "vocal": "Lady Morte", "country": "ES", "date": "2024", "url": "https://www.metal-archives.com/bands/Mater_Tenebrarum/3540553618", "formed": "N/A", "status": "Active", "yearsActive": "N/A", "themes": "N/A", "location": "Barcelona, Catalonia", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "Midgard", "tags": ["Doom Metal"], "album": "Verdugos", "style": "Doom Metal", "vocal": "Paula Jabur Müller Demoro", "country": "BR", "date": "2024", "url": "https://www.metal-archives.com/bands/Midgard/9792", "formed": "1999", "status": "Active", "yearsActive": "1999-2010, 2021-present", "themes": "Sadness, Sorrow", "location": "Bauru, São Paulo", "label": "Som Do Darma", "albumCount": 2, "isDebut": false},
+  {"band": "Devil Seed", "tags": ["Doom Metal"], "album": "Devil Seed", "style": "Doom Metal", "vocal": "Stragessa", "country": "HU", "date": "2024", "url": "https://www.metal-archives.com/bands/Devil_Seed/3540463631", "formed": "2017", "status": "Active", "yearsActive": "2017-present", "themes": "Dark fantasy, Doom, Evil, The occult", "location": "Budapest", "label": "Unsigned/independent", "albumCount": 2, "isDebut": false},
+  {"band": "Onyxgate", "tags": ["Doom Metal"], "album": "I", "style": "Doom Metal", "vocal": "Martina Grasmück", "country": "DE", "date": "2024", "url": "https://www.metal-archives.com/bands/Onyxgate/3540554433", "formed": "2022", "status": "Active", "yearsActive": "2022-present", "themes": "N/A", "location": "Holzwickede, North Rhine-Westphalia", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "In Eden Slain", "tags": ["Death Doom", "Melodic Doom"], "album": "Sorrow & Travail", "style": "Death Doom, Melodic Doom", "vocal": "Marianne Pierce, Chloe Mackallah", "country": "AU", "date": "2024", "url": "https://www.metal-archives.com/bands/In_Eden_Slain/3540482159", "formed": "2019", "status": "Active", "yearsActive": "2019-present", "themes": "N/A", "location": "Melbourne, Victoria", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "Endless Well", "tags": ["Symphonic Doom"], "album": "Сцяжынамі лёсу", "style": "Symphonic Doom", "vocal": "Maryia Bulda", "country": "BY", "date": "2024", "url": "https://www.metal-archives.com/bands/Endless_Well/3540497662", "formed": "2017", "status": "Active", "yearsActive": "2017-present", "themes": "Folk, Doom", "location": "Minsk", "label": "Unsigned/independent", "albumCount": 2, "isDebut": false},
+  {"band": "Tombgrown", "tags": ["Doom Metal"], "album": "Sirius", "style": "Doom Metal", "vocal": "Elodie", "country": "DE", "date": "2024", "url": "https://www.metal-archives.com/bands/Tombgrown/3540555083", "formed": "N/A", "status": "Active", "yearsActive": "N/A", "themes": "N/A", "location": "Kelheim, Bavaria", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
+  {"band": "Condolence", "tags": ["Death Doom"], "album": "Dying", "style": "Death Doom", "vocal": "Renske Blindmaiden", "country": "NL", "date": "2024", "url": "https://www.metal-archives.com/bands/Condolence/56295", "formed": "1989", "status": "Active", "yearsActive": "1989-1991, 2014-present", "themes": "Death, Life", "location": "Bodegraven, South Holland", "label": "Raw Skull Recordz", "albumCount": 1, "isDebut": true},
+  {"band": "Ellereve", "tags": ["Doom Metal"], "album": "Funeral Songs", "style": "Doom Metal", "vocal": "Elisa Giulia Teschner", "country": "DE", "date": "2024", "url": "https://www.metal-archives.com/bands/Ellereve/3540569191", "formed": "2019", "status": "Active", "yearsActive": "2019-present", "themes": "N/A", "location": "Bernried, Bavaria (early); Innsbruck, Tyrol, Austria (later)", "label": "Eisenwald", "albumCount": 3, "isDebut": false},
+  {"band": "Solitary", "tags": ["Doom Metal"], "album": "I Loved Your Darkness", "style": "Doom Metal", "vocal": "Monika Strzyżewska", "country": "PL", "date": "2024", "url": "https://www.metal-archives.com/bands/Solitary/54513", "formed": "1993", "status": "Active", "yearsActive": "1993-2000, 2012-present", "themes": "N/A", "location": "Ełk, Warmia-Masuria", "label": "Unsigned/independent", "albumCount": 1, "isDebut": true},
 ];
 
+const NOW = new Date().getFullYear();
+function years(a){
+  let n=0, any=false;
+  for(const m of String(a.yearsActive||"").matchAll(/(\d{4})\s*-\s*(\d{4}|present)/g)){ any=true; n += (m[2]==="present"?NOW:+m[2]) - +m[1]; }
+  if(!any && a.status==="Active" && /^\d{4}$/.test(a.formed)) n = NOW - +a.formed, any=true;
+  return any ? n : null;
+}
+const span = a => { const n=years(a); return n==null ? "" : ` (${n})`; };
 const fmt = d => d ? d.slice(0,4) : "—";
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+SUBGENRES.push(...Object.keys(GENRE_COLOR).filter(t=>!/Stoner|Black|Progressive|Psychedelic|Sludge|Drone/.test(t)&&!SUBGENRES.includes(t)&&albums.some(a=>a.tags.includes(t))));
 const active = new Set();
+const vsel = new Set();
+const manySingers = a => /\+|,/.test(a.vocal);
+const VOC = {one:["1 singer", a=>!manySingers(a)], many:["More singers", manySingers]};
+function buildVChips(){
+  const el = document.getElementById("vchips");
+  el.innerHTML = Object.entries(VOC).map(([k,[l,f]])=>`<button class="chip" data-v="${k}" aria-pressed="false">${l}<small>${albums.filter(f).length}</small></button>`).join("");
+  el.addEventListener("click",e=>{
+    const b=e.target.closest("[data-v]"); if(!b) return;
+    const k=b.dataset.v;
+    if(vsel.has(k)) vsel.delete(k); else { vsel.add(k); if(k==="one") vsel.delete("many"); if(k==="many") vsel.delete("one"); }
+    render();
+  });
+}
 function buildChips(){
   const counts = {};
   SUBGENRES.forEach(t=>counts[t]=0);
   albums.forEach(a=>a.tags.forEach(t=>counts[t]=(counts[t]||0)+1));
   const el = document.getElementById("chips");
   el.innerHTML = '<button class="chip" data-t="">All<small>'+albums.length+'</small></button>' +
-    SUBGENRES.map(t=>`<button class="chip g" ${gc(t)} data-t="${esc(t)}" aria-pressed="false">${esc(t)}<small>${counts[t]}</small></button>`).join("");
+    [...SUBGENRES].sort((a,b)=>counts[b]-counts[a]).map(t=>`<button class="chip g" ${gc(t)} data-t="${esc(t)}" aria-pressed="false">${esc(short(t))}<small>${counts[t]}</small></button>`).join("");
   el.addEventListener("click",e=>{
     const b = e.target.closest(".chip"); if(!b) return;
     toggleTag(b.dataset.t);
@@ -250,12 +329,13 @@ function toggleTag(t){
 }
 function setCountry(cc){ country = (country===cc) ? "" : cc; render(); }
 function clearAll(){
-  active.clear(); country="";
+  active.clear(); vsel.clear(); country="";
   document.getElementById("q").value="";
-  document.getElementById("year").value="";
+  document.getElementById("year").value=""; document.getElementById("maxYears").value="";
   render();
 }
 function syncChips(){
+  document.querySelectorAll("#vchips .chip").forEach(c=>{const on=vsel.has(c.dataset.v); c.classList.toggle("on",on); c.setAttribute("aria-pressed",on);});
   document.querySelectorAll("#chips .chip").forEach(c=>{
     const on = c.dataset.t ? active.has(c.dataset.t) : active.size===0;
     c.classList.toggle("on",on); c.setAttribute("aria-pressed",on);
@@ -279,11 +359,12 @@ function links(a){
   ];
   return items.map(([n,d,u,fb])=>`<a href="${esc(u)}" target="_blank" rel="noopener" title="${n}"><img src="${d.startsWith("http")?d:icon(d)}" width="20" height="20" alt="${n}" onerror="this.outerHTML='<span class=\\'fb\\'>${fb||n[0]}</span>'"></a>`).join("");
 }
-let sortKey = "year", sortDir = 1;
+let sortKey = "year", sortDir = -1;
 function render(){
   const q = document.getElementById("q").value.toLowerCase();
   const yr = document.getElementById("year").value;
-  let list = albums.filter(a => (!yr || a.date.slice(0,4)===yr) && (!active.size || a.tags.some(t=>active.has(t))) && (!country || a.country===country) &&
+  const maxY = parseInt(document.getElementById("maxYears").value);
+  let list = albums.filter(a => (!yr || a.date.slice(0,4)===yr) && (!(maxY>0) || (years(a)!=null && years(a)<maxY)) && (!active.size || a.tags.some(t=>active.has(t))) && (!country || a.country===country) && [...vsel].every(k=>VOC[k][1](a)) &&
     (a.band+a.album+a.style+a.country+a.vocal).toLowerCase().includes(q));
   const val = {band:a=>a.band, album:a=>a.album, style:a=>a.tags.join(","), vocal:a=>a.vocal, country:a=>a.country, year:a=>a.date||"9", formed:a=>/^\d{4}$/.test(a.formed)?a.formed:"9999"};
   const f = val[sortKey];
@@ -296,15 +377,14 @@ function render(){
   document.getElementById("count").textContent = "(" + list.length + ")";
   document.getElementById("rows").innerHTML = list.map(a => `
     <tr>
-      <td><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.band)}</a></td>
+      <td><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.band)}</a>${/^\d{4}$/.test(a.formed)?`<div class="small" style="color:${+a.formed>=2020?"#4caf50":+a.formed>=2010?"#ffb300":+a.formed>=2000?"#ff7a1a":"#e5484d"}">${a.formed}${span(a)}${a.status==="Split-up"?` <span title="Split up" style="color:#e5484d">●</span>`:""}</div>`:""}</td>
       <td>${flag(a.country)}</td>
       <td><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.album)}</a></td>
-      <td>${a.tags.map(t=>`<button class="chip g mini ${active.has(t)?'on':''}" ${gc(t)} data-tag="${esc(t)}">${esc(t)}</button>`).join(" ")}</td>
+      <td>${a.tags.map(t=>`<button class="chip g mini ${active.has(t)?'on':''}" ${gc(t)} data-tag="${esc(t)}">${esc(short(t))}</button>`).join(" ")}</td>
       <td>${esc(a.vocal)}</td>
       <td><button class="link" data-year="${fmt(a.date)}" title="Filter by ${fmt(a.date)}">${fmt(a.date)}</button></td>
-      <td>${esc(a.formed)}</td>
       <td class="links">${links(a)}</td>
-    </tr>`).join("") || '<tr><td colspan="8" class="small">No matches.</td></tr>';
+    </tr>`).join("") || '<tr><td colspan="7" class="small">No matches.</td></tr>';
   syncChips();
 }
 document.getElementById("rows").addEventListener("click",e=>{
@@ -319,8 +399,14 @@ document.querySelector("thead").addEventListener("click",e=>{
   if(sortKey===th.dataset.sort) sortDir=-sortDir; else {sortKey=th.dataset.sort; sortDir=1;}
   render();
 });
-["q","year"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+["q","year","maxYears"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 buildChips();
+buildVChips();
+(function(){
+  const c={}; albums.forEach(a=>{const y=a.date.slice(0,4); c[y]=(c[y]||0)+1;});
+  document.getElementById("year").innerHTML = `<option value="">All years (${albums.length})</option>` +
+    Object.keys(c).sort().reverse().map(y=>`<option value="${y}">${y} (${c[y]})</option>`).join("");
+})();
 render();
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
