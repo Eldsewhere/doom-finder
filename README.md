@@ -2,7 +2,7 @@
 
 **Live app:** https://eldsewhere.github.io/doom-finder/ (open it in Chrome or Edge and use *Install* to add it as an app)
 
-A small installable web app (PWA) listing doom metal full-lengths from 2022–2026 with female vocalists.
+A small installable web app (PWA) listing doom metal full-lengths from 2020–2026 with female vocalists.
 Filter by subgenre, country and year; sort by any column.
 
 - Single page: `index.html` (no build step). Works offline after the first visit (`sw.js`).
